@@ -48,6 +48,13 @@ class ASPPConfig:
     loop_cap: float = 4.0
     missing_distance: float = 1.0
 
+    # Adaptive weighting (TASK 8).
+    adaptive_enabled: bool = True
+    novelty_boost: float = 0.10
+    max_novelty: float = 0.50
+    min_distance: float = 0.10
+    recovery_rate: float = 0.25
+
     def __post_init__(self) -> None:
         if self.beam_width < 1:
             raise ValueError("beam_width must be >= 1")
@@ -59,3 +66,11 @@ class ASPPConfig:
             raise ValueError("scoring caps must be positive")
         if not 0.0 <= self.missing_distance <= 1.0:
             raise ValueError("missing_distance must be in [0, 1]")
+        if self.novelty_boost <= 0:
+            raise ValueError("novelty_boost must be positive")
+        if not 0.0 < self.recovery_rate <= 1.0:
+            raise ValueError("recovery_rate must be in (0, 1]")
+        if not 0.0 <= self.min_distance < self.weights.distance:
+            raise ValueError("min_distance must be below the base distance weight")
+        if self.max_novelty < self.weights.novelty:
+            raise ValueError("max_novelty must be at least the base novelty weight")
