@@ -10,4 +10,5 @@ htmlcov/
 results/*.json
 results/*.log
 results/trials/
+results/sensitivity/
 binaries/security_demo
