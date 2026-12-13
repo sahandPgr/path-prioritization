@@ -2,10 +2,14 @@
  * security_demo.c — synthetic target for the ASPP benchmark.
  *
  * security_check(x, y) reaches security_target() only when x == 0x1337.
- * The check happens AFTER noise_mix(y), a loop over 12 bits of y with
- * independent-looking nested branches. Those branches cannot affect whether
- * the target is reached, but they multiply the state space for exploration
- * strategies that do not prioritize by distance to the target.
+ * The check happens AFTER a loop over 12 bits of y with independent nested
+ * branches. Those branches cannot affect whether the target is reached, but
+ * they multiply the state space for exploration strategies that do not
+ * prioritize by distance to the target.
+ *
+ * The noise loop is deliberately in the same function as the security check:
+ * CFGFast does not model call-return edges, so a separate noise function would
+ * have no CFG path to the target and its blocks would score as "unreachable".
  *
  * Compile for Linux x86-64 (see README):
  *   gcc -O0 -g -fno-pie -no-pie -fno-inline -fno-stack-protector \
@@ -24,7 +28,7 @@ void security_target(void)
 }
 
 __attribute__((noinline, used))
-static uint32_t noise_mix(uint32_t y)
+int security_check(uint32_t x, uint32_t y)
 {
     uint32_t acc = 0x12345678u;
 
@@ -49,14 +53,7 @@ static uint32_t noise_mix(uint32_t y)
             acc ^= 0xFFFFu;
     }
 
-    return acc;
-}
-
-__attribute__((noinline, used))
-int security_check(uint32_t x, uint32_t y)
-{
-    uint32_t noise = noise_mix(y);
-    g_sink ^= noise;
+    g_sink ^= acc;
 
     if (x == 0x1337u) {
         security_target();
