@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: aspp
+Version: 0.1.0
+Requires-Python: >=3.12
+Requires-Dist: angr==10.0.8
+Requires-Dist: networkx==3.7
+Requires-Dist: psutil==7.2.2
