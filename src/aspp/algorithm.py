@@ -12,6 +12,7 @@ successor states inherit it without shared mutable state.
 from __future__ import annotations
 
 import time
+from collections.abc import Mapping, Sequence
 from typing import Any
 
 import angr
@@ -24,6 +25,16 @@ from .scoring import score_state
 from .state_manager import BeamStateManager
 
 PATH_KEY = "aspp_path"
+
+
+def check_stash_consistency(stashes: Mapping[str, Sequence[Any]]) -> None:
+    """Raise if the same state object appears in more than one stash."""
+    seen: set[int] = set()
+    for name, states in stashes.items():
+        for state in states:
+            if id(state) in seen:
+                raise RuntimeError(f"state appears in multiple stashes at {name!r}")
+            seen.add(id(state))
 
 
 def _path(state: angr.SimState) -> tuple[int, ...]:
@@ -248,6 +259,7 @@ def run_aspp(
         simgr.step(stash="active")
 
     exploration_seconds = time.perf_counter() - exploration_started
+    check_stash_consistency(simgr.stashes)
     found = technique.found_state
     solution = inputs.evaluate(found) if found is not None else None
 

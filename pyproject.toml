@@ -19,3 +19,6 @@ packages = ["aspp"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = [
+    "integration: runs angr on the real test binary (slow)",
+]
