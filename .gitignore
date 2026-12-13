@@ -9,4 +9,5 @@ htmlcov/
 # Generated benchmark artifacts (keep committed sample results only if desired)
 results/*.json
 results/*.log
+results/trials/
 binaries/security_demo
