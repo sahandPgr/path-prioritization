@@ -68,6 +68,7 @@ class AdaptiveWeightController:
         self.stagnant_rounds = 0
         self.recovering = False
         self.adaptations = 0
+        self._capped_logged = False
         self.events: list[WeightEvent] = []
 
     @property
@@ -113,10 +114,11 @@ class AdaptiveWeightController:
             self.max_novelty - before.novelty,
         )
         if transfer <= EPSILON:
-            self.events.append(
-                WeightEvent(round_number, "boost", "stagnation; already at cap", before, before, False)
-            )
-            self.adaptations += 1
+            if not self._capped_logged:
+                self.events.append(
+                    WeightEvent(round_number, "boost", "already at cap", before, before, False)
+                )
+                self._capped_logged = True
             return
 
         distance = before.distance - transfer
@@ -133,6 +135,7 @@ class AdaptiveWeightController:
 
         self.current = after
         self.adaptations += 1
+        self._capped_logged = False
         self.events.append(
             WeightEvent(
                 round_number,
@@ -162,6 +165,7 @@ class AdaptiveWeightController:
             self.recovering = False
 
         self.current = after
+        self._capped_logged = False
         self.events.append(
             WeightEvent(round_number, "recover", "progress resumed", before, after, after != before)
         )
