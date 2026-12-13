@@ -2,7 +2,7 @@
  * security_demo.c — synthetic target for the ASPP benchmark.
  *
  * security_check(x, y) reaches security_target() only when x == 0x1337.
- * The check happens AFTER a loop over 12 bits of y with independent nested
+ * The check happens AFTER a loop over 10 bits of y with independent nested
  * branches. Those branches cannot affect whether the target is reached, but
  * they multiply the state space for exploration strategies that do not
  * prioritize by distance to the target.
@@ -32,25 +32,20 @@ int security_check(uint32_t x, uint32_t y)
 {
     uint32_t acc = 0x12345678u;
 
-    for (unsigned i = 0; i < 12; i++) {
+    for (unsigned i = 0; i < 10; i++) {
         if ((y >> i) & 1u) {
             acc += (i * 2654435761u) ^ y;
-            if ((y >> ((i + 5) % 12)) & 1u)
+            if ((y >> ((i + 3) % 10)) & 1u)
                 acc ^= 0xA5A5A5A5u;
-            else
-                acc += 0x01010101u;
         } else {
             acc -= (i * 40503u) + 7u;
-            if (((y >> ((i + 7) % 12)) & 1u) == 0u)
+            if (((y >> ((i + 5) % 10)) & 1u) == 0u)
                 acc ^= 0x5A5A5A5Au;
-            else
-                acc -= 0x02020202u;
         }
 
-        if (acc & 0x80000000u)
-            acc = (acc << 1) | 1u;
-        else if (acc == 0x1337u)
-            acc ^= 0xFFFFu;
+        /* Branchless: branching on acc would make the state space explode in
+         * a way that is hard for the solver, not a clean path-explosion demo. */
+        acc ^= (acc & 0x80000000u);
     }
 
     g_sink ^= acc;
