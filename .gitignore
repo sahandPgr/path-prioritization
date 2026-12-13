@@ -12,3 +12,6 @@ results/*.log
 results/trials/
 results/sensitivity/
 binaries/security_demo
+
+# editable-install metadata
+*.egg-info/
