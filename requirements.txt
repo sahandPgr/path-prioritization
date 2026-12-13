@@ -1,0 +1,4 @@
+angr==10.0.8
+networkx==3.7
+psutil==7.2.2
+pytest==9.2.0

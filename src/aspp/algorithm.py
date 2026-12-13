@@ -1,0 +1,1 @@
+"""algorithm module (implementation pending)."""

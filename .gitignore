@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.coverage
+htmlcov/
+
+# Generated benchmark artifacts (keep committed sample results only if desired)
+results/*.json
+results/*.log
+binaries/security_demo
