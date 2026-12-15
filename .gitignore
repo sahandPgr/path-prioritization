@@ -6,11 +6,9 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Generated benchmark artifacts (keep committed sample results only if desired)
-results/*.json
-results/*.log
-results/trials/
-results/sensitivity/
+# Generated benchmark artifacts (local only)
+results/*
+!results/.gitkeep
 binaries/security_demo
 
 # editable-install metadata

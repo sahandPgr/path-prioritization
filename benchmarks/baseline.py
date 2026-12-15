@@ -20,6 +20,7 @@ from aspp.experiment import (
     Inputs,
     load_project,
     make_initial_state,
+    portable_path,
     rss_mb,
     symbol_address,
 )
@@ -71,7 +72,7 @@ def run(binary: str, max_steps: int, timeout: float) -> dict:
 
     result: dict = {
         "strategy": "angr-default",
-        "binary": str(binary),
+        "binary": portable_path(binary),
         "config": {
             "start_function": "security_check",
             "start_addr": hex(start_addr),

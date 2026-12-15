@@ -20,7 +20,14 @@ import angr
 from .adaptive import AdaptiveWeightController
 from .cfg_analyzer import CFGInfo, analyze
 from .config import ASPPConfig
-from .experiment import Inputs, load_project, make_initial_state, rss_mb, symbol_address
+from .experiment import (
+    Inputs,
+    load_project,
+    make_initial_state,
+    portable_path,
+    rss_mb,
+    symbol_address,
+)
 from .scoring import score_state
 from .state_manager import BeamStateManager
 
@@ -266,7 +273,7 @@ def run_aspp(
     metrics = technique.metrics()
     return {
         "strategy": "aspp",
-        "binary": str(binary),
+        "binary": portable_path(binary),
         "config": {
             "start_function": start_function,
             "start_addr": hex(start_addr),

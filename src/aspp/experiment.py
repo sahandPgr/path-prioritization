@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from pathlib import Path
 
 import angr
 import psutil
 from angr import claripy
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DEFAULT_START = "security_check"
 DEFAULT_TARGET = "security_target"
@@ -38,6 +41,15 @@ def symbol_address(project: angr.Project, name: str) -> int:
     if symbol is None:
         raise LookupError(f"symbol {name!r} not found")
     return int(symbol.rebased_addr)
+
+
+def portable_path(path: str | Path) -> str:
+    """Store project-local paths relative to the repo root to avoid leaking host paths."""
+    candidate = Path(path).resolve()
+    try:
+        return str(candidate.relative_to(PROJECT_ROOT))
+    except ValueError:
+        return str(path)
 
 
 def load_project(binary: str) -> angr.Project:

@@ -17,6 +17,8 @@ import sys
 import time
 from pathlib import Path
 
+from aspp.experiment import portable_path
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BINARY = ROOT / "binaries" / "security_demo"
 TRIALS_DIR = ROOT / "results" / "trials"
@@ -173,7 +175,7 @@ def main() -> int:
         all_trials[strategy] = [run_trial(strategy, trial, args) for trial in range(1, args.trials + 1)]
 
     comparison = {
-        "binary": str(args.binary),
+        "binary": portable_path(args.binary),
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "environment": {
             "platform": platform.platform(),

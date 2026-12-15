@@ -16,6 +16,7 @@ import sys
 import time
 from pathlib import Path
 
+from aspp.experiment import portable_path
 from compare import summarize
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -120,7 +121,7 @@ def main() -> int:
         ]
 
     report = {
-        "binary": str(args.binary),
+        "binary": portable_path(args.binary),
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "environment": {
             "platform": platform.platform(),
