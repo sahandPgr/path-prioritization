@@ -166,6 +166,28 @@ python benchmarks/sensitivity.py
 Every run records the binary, start/target addresses, step limit, timeout, weights, and
 strategy in its JSON result.
 
+### Run with Docker
+
+The image builds the Linux x86-64 demo binary from source, so it works on any Docker
+platform (Intel or Apple Silicon/ARM via emulation) without a local Python setup.
+
+```bash
+docker build -t aspp .
+
+# Smoke test
+docker run --rm aspp
+
+# Run ASPP benchmark (optionally save results locally)
+docker run --rm -v "$PWD/results:/app/results" aspp \
+  python benchmarks/run_aspp.py --beam-width 5 --max-steps 500 --stagnation-threshold 4
+
+# Full comparison
+docker run --rm aspp python benchmarks/compare.py --trials 5
+
+# Run tests
+docker run --rm aspp pytest -q
+```
+
 ---
 
 ## 6. Tests
